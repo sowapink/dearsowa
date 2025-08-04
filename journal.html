@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>手账 · Dear Sowa</title>
+  <style>
+    body {
+      background-color: #fff0f5;
+      font-family: "Helvetica Neue", sans-serif;
+      padding: 40px;
+      color: #333;
+      text-align: center;
+    }
+    h1 {
+      color: #ff69b4;
+      font-size: 26px;
+    }
+    .journal-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+    .journal-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      width: 200px;
+      height: 250px;
+      border-radius: 16px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      border: 2px dashed #ffb6c1;
+      box-shadow: 0 4px 12px rgba(255, 182, 193, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .journal-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(255, 182, 193, 0.4);
+    }
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    .button {
+      padding: 10px 20px;
+      background-color: #ffb6c1;
+      color: white;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      border: 2px solid #ff9bb3;
+    }
+    .button:hover {
+      background-color: #ff6fa3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📔 Sowa 的手账</h1>
+  <div class="journal-container" id="journalContainer"></div>
+
+  <div class="button-group">
+    <a href="index.html" class="button">🏠 首页</a>
+    <a href="write-journal.html" class="button">🖊 写手账</a>
+  </div>
+
+  <script>
+    const container = document.getElementById("journalContainer");
+    const journals = JSON.parse(localStorage.getItem("journals") || "[]");
+
+    const stickers = [
+      "stickers/rabbit.png",
+      "stickers/strawberry.png",
+      "stickers/heart.png",
+      "stickers/star.png"
+    ];
+
+    journals.forEach((j, index) => {
+      const card = document.createElement("div");
+      card.className = "journal-card";
+
+      if (j.imageUrl) {
+        card.style.backgroundImage = `url('${j.imageUrl}')`;
+      }
+
+      const sticker = stickers[Math.floor(Math.random() * stickers.length)];
+      const stickerEl = `<img src="${sticker}" style="position:absolute;top:8px;right:8px;width:40px;">`;
+
+      card.innerHTML = `
+        ${stickerEl}
+        <div style="background-color:rgba(255,255,255,0.8);padding:5px;border-radius:8px;margin-bottom:10px;color:#ff69b4;">
+          ${j.title}
+        </div>
+      `;
+
+      // 点击卡片进入详情
+      card.addEventListener("click", function () {
+        window.location.href = `journal-detail.html?index=${index}`;
+      });
+
+      container.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>

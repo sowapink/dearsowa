@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>我的日记本 · DearSowa</title>
+  <style>
+    body {
+      background-color: #fff0f5;
+      font-family: "Helvetica Neue", sans-serif;
+      padding: 40px;
+      color: #333;
+    }
+
+    h1 {
+      color: #ff69b4;
+      text-align: center;
+      font-size: 26px;
+    }
+
+    .diary-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .diary-card {
+      background-color: #fff5f9;
+      border: 2px dashed #ffb6c1;
+      border-radius: 16px;
+      padding: 20px;
+      width: 250px;
+      height: 180px;
+      box-shadow: 0 4px 12px rgba(255, 182, 193, 0.2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease;
+    }
+
+    .diary-card:hover {
+      transform: scale(1.05);
+    }
+
+    .diary-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #ff69b4;
+      margin-bottom: 10px;
+    }
+
+    .diary-content {
+      font-size: 14px;
+      color: #555;
+      flex-grow: 1;
+    }
+
+    .back-button {
+      display: block;
+      text-align: center;
+      margin-top: 30px;
+      padding: 10px 20px;
+      background-color: #ffb6c1;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .back-button:hover {
+      background-color: #ff6fa3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📓 Sowa 的日记墙</h1>
+  <div class="diary-container" id="diaryContainer"></div>
+
+  <a href="index.html" class="back-button">🐰 返回首页</a>
+
+  <script>
+    const container = document.getElementById("diaryContainer");
+
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key.startsWith("diary_")) {
+        const title = key.replace("diary_", "");
+        const content = localStorage.getItem(key);
+
+        const card = document.createElement("div");
+        card.className = "diary-card";
+        card.innerHTML = `
+          <div class="diary-title">${title}</div>
+          <div class="diary-content">${content}</div>
+        `;
+        container.appendChild(card);
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>dearsowa</title>
+  <style>
+    body {
+      background-color: #fff0f5;
+      font-family: "Helvetica Neue", sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .diary-card {
+  background-color: #fff5f9;
+  border: 2px dashed #ffb6c1;
+  border-radius: 16px;
+  padding: 20px;
+  width: 250px;
+  height: 180px;
+  box-shadow: 0 4px 12px rgba(255, 182, 193, 0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 20px auto;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.diary-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(255, 182, 193, 0.4);
+}
+
+  /* 贴纸背景 */
+  background-image: url('https://i.imgur.com/NQ8JrRt.png'); /* 这里是小贴纸图URL */
+  background-repeat: no-repeat;
+  background-position: top right;
+  background-size: 60px;
+}
+    .diary-card h2 {
+      font-size: 20px;
+      color: #ff69b4;
+      margin-bottom: 10px;
+    }
+    .diary-card p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .button-group {
+  display: flex;
+  justify-content: center; /* 居中 */
+  align-items: center;     /* 垂直对齐 */
+  gap: 15px;               /* 间距 */
+  margin-top: 20px;
+  width: 100%;             /* 占满整行 */
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 22px;
+  background-color: #ffb6c1;
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 16px;
+  box-shadow: 0 4px 6px rgba(255, 182, 193, 0.4);
+  border: 2px solid #ff9bb3;
+  transition: all 0.3s ease;
+}
+
+.button:hover {
+  background-color: #ff6fa3;
+  box-shadow: 0 6px 10px rgba(255, 182, 193, 0.6);
+  transform: translateY(-2px);
+}
+  </style>
+</head>
+
+<body>
+  <h1>Dear Sowa</h1>
+  <p>today you were soft, and the world didn’t deserve you.</p>
+
+ <!-- 日记卡片 -->
+<div class="diary-card">
+  <h2>2025.08.04 · 오늘의 Sowa</h2>
+  <p>今天我亲手搭好了我的小网站！粉粉嫩嫩的，看着它我好开心 🧁🎀</p>
+</div>
+
+<!-- 按钮组（独立于卡片外） -->
+<div class="button-group">
+  <a href="write.html" class="button">🐇 写日记</a>
+  <a href="diary.html" class="button">🍓 查看日记墙</a>
+</div>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>dearsowa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Nunito&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Dear Sowa,</h1>
+    <p class="subtitle">today you were soft, and the world didn’t deserve you.</p>
+    <p class="tagline">一个粉色的情绪花园，写给每一个安静却闪光的你。</p>
+
+    <nav class="navbar">
+      <a href="diary.html" class="button">日记 Diary</a>
+<a href="journal.html" class="button">手账 Journal</a>
+<a href="whisper.html" class="button">碎碎念 Whisper</a>
+<a href="about.html" class="button">关于我 About Sowa</a>
+    </nav>
+
+    <section class="entries">
+      <div class="entry">📌 想吃提拉米苏的雨天 🌧️</div>
+      <div class="entry">📌 今天想抱一下我喜欢的人 🧸</div>
+      <div class="entry">📌 我是不是太温柔了点 🫧</div>
+    </section>
+
+    <footer>
+      © 2025 dearsowa | built with love by 오빠 💻  
+      <br />
+      Instagram ✿ @sowapinkroom
+    </footer>
+  </div>
+</body>
+</html>

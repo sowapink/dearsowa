@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>手账详情 · Dear Sowa</title>
+<style>
+  body {
+    background-color: #fff0f5;
+    font-family: "Helvetica Neue", sans-serif;
+    text-align: center;
+    padding: 30px;
+    color: #333;
+  }
+  h1 {
+    color: #ff69b4;
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+  img {
+    max-width: 80%;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(255, 182, 193, 0.4);
+  }
+  .content {
+    background: rgba(255, 255, 255, 0.8);
+    display: inline-block;
+    padding: 15px;
+    border-radius: 12px;
+    max-width: 600px;
+    text-align: left;
+    color: #444;
+    line-height: 1.6;
+    box-shadow: 0 4px 12px rgba(255, 182, 193, 0.3);
+  }
+  a.back {
+    display: inline-block;
+    margin-top: 20px;
+    color: #ff69b4;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  a.back:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+  <h1>📔 手账详情</h1>
+  <div id="content"></div>
+  <a href="journal.html" class="back">⬅ 返回手账列表</a>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const index = params.get("index");
+    const journals = JSON.parse(localStorage.getItem("journals") || "[]");
+
+    if (journals[index]) {
+      const j = journals[index];
+      document.getElementById("content").innerHTML = `
+        <img src="${j.imageUrl}" alt="手账图片">
+        <div class="content">
+          <h2 style="color:#ff69b4;margin-top:0;">${j.title}</h2>
+          <p>${j.content || ""}</p>
+        </div>
+      `;
+    } else {
+      document.getElementById("content").innerHTML = `<p>找不到这篇手账哦~</p>`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>写日记 · DearSowa</title>
+  <style>
+    body {
+      background-color: #fff0f5;
+      font-family: "Helvetica Neue", sans-serif;
+      padding: 40px;
+      color: #333;
+    }
+
+    h1 {
+      color: #ff69b4;
+      text-align: center;
+      font-size: 26px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background-color: #fff5f9;
+      border: 2px dashed #ffb6c1;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(255, 182, 193, 0.2);
+    }
+
+    textarea, input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .button {
+      padding: 10px 20px;
+      background-color: #ffb6c1;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background-color: #ff6fa3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Dear Sowa's Diary</h1>
+  <div class="container">
+    <label for="title">日记标题</label>
+    <input type="text" id="title" placeholder="给今天的日记起个名字吧♡">
+    <textarea placeholder="在这里写下今天的小心情吧 ✨🌷🍓"></textarea>
+    <button id="saveButton" class="button">保存日记</button>
+  </div>
+
+  <div style="text-align: center; margin-top: 30px;">
+    <a href="index.html">
+      <button class="button">🐰 返回首页</button>
+    </a>
+    <a href="diary.html" style="margin-left:10px;">
+      <button class="button">📓 查看日记墙</button>
+    </a>
+  </div>
+
+  <script>
+    const textarea = document.querySelector("textarea");
+    const saveButton = document.querySelector("#saveButton");
+    const titleInput = document.querySelector("#title");
+
+    saveButton.addEventListener("click", () => {
+      const diaryTitle = titleInput.value.trim();
+      const diaryText = textarea.value.trim();
+
+      if (!diaryTitle) {
+        alert("请给日记起个名字～♡");
+        return;
+      }
+
+      // 用 "diary_" 前缀保存多篇
+      localStorage.setItem("diary_" + diaryTitle, diaryText);
+      alert("保存成功啦！🍓");
+
+      // 清空输入
+      textarea.value = "";
+      titleInput.value = "";
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>写手账 · Dear Sowa</title>
+  <style>
+    body {
+      background-color: #fff0f5;
+      font-family: "Helvetica Neue", sans-serif;
+      padding: 40px;
+      color: #333;
+    }
+    h1 {
+      color: #ff69b4;
+      text-align: center;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    .button {
+      padding: 10px 20px;
+      background-color: #ffb6c1;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .button:hover {
+      background-color: #ff6fa3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📔 写一篇手账</h1>
+  <input type="text" id="title" placeholder="手账标题">
+  <textarea id="content" placeholder="写下你的故事..."></textarea>
+  <input type="file" id="image" accept="image/*">
+  <button class="button" id="saveBtn">保存手账</button>
+
+  <script>
+    document.getElementById('saveBtn').addEventListener('click', function() {
+      const title = document.getElementById('title').value.trim();
+      const content = document.getElementById('content').value.trim();
+      const date = new Date().toLocaleDateString();
+      const imageInput = document.getElementById('image');
+
+      if (!title || !content) {
+        alert("标题和内容都要写哦～");
+        return;
+      }
+
+      // 处理图片
+      let imageUrl = "";
+      if (imageInput.files.length > 0) {
+        const file = imageInput.files[0];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          imageUrl = e.target.result;
+          saveJournal(title, content, date, imageUrl);
+        }
+        reader.readAsDataURL(file);
+      } else {
+        saveJournal(title, content, date, imageUrl);
+      }
+    });
+
+    function saveJournal(title, content, date, imageUrl) {
+      const journals = JSON.parse(localStorage.getItem("journals") || "[]");
+      journals.push({ title, content, date, imageUrl });
+      localStorage.setItem("journals", JSON.stringify(journals));
+      alert("保存成功啦！🍓");
+      window.location.href = "journal.html";
+    }
+  </script>
+
+</body>
+</html>
